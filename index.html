@@ -13,6 +13,7 @@
     --accent: #7aa2f7;
     --green: #9ece6a;
     --orange: #e0af68;
+    --red: #f7768e;
     --line: #1f232a;
     --panel: #11141a;
     --chip-bg: #11141a;
@@ -138,6 +139,7 @@
   }
   .badge.open { color: var(--green); border-color: currentColor; opacity: 0.85; }
   .badge.closed { color: var(--orange); border-color: currentColor; opacity: 0.85; }
+  .badge.wip { color: var(--red); border-color: currentColor; opacity: 0.85; }
   .project-tagline { color: var(--dim); margin-top: 2px; }
   .project-body { margin-top: 16px; max-width: 640px; color: var(--fg); }
   .stack { margin-top: 20px; }
@@ -192,12 +194,11 @@
 <body>
 
 <header>
-  <div class="name">ciano <span class="sep">//</span> <span id="header-tag">systems &amp; software</span></div>
-  <div class="tagline" id="header-sub">Linux, tooling, and things built for the fun of it.</div>
+  <div class="name">Cian O'Brien <span class="sep">//</span> <span id="header-tag">Systems &amp; Software</span></div>
+  <div class="tagline" id="header-sub">Linux, Tooling, and Game Dev.</div>
   <nav class="links">
-    <a href="#projects">projects</a>
-    <a href="https://github.com/" target="_blank" rel="noopener">github</a>
-    <a href="mailto:you@example.com">email</a>
+    <a href="https://github.com/Cobs-0" target="_blank" rel="noopener">github</a>
+    <a href="mailto:cianob7@gmail.com">email</a>
   </nav>
 </header>
 
@@ -226,68 +227,77 @@
 <script>
 const modes = {
   cs: {
-    headerTag: "systems & software",
-    headerSub: "Linux, tooling, and things built for the fun of it.",
+    headerTag: "Systems & Software",
+    headerSub: "linux, tooling and game dev.",
     projects: [
       {
-        name: "dotfiles",
-        tagline: "Hyprland / Wayland desktop configuration",
+        name: "MangoWC dotfiles",
+        tagline: "Wayland desktop configuration",
         status: "open",
-        body: "Personal Linux desktop setup centered on Hyprland on Wayland: kitty terminal, yazi file manager, fuzzel launcher, waybar status bar. Config migrated from hyprlang to the new Lua configuration format in late 2026. Dual-monitor setup with HDR support on the primary display.",
-        stack: ["hyprland", "lua", "wayland", "kitty", "waybar"],
-        meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
+        body: "Personal Linux desktop using MangoWC on Wayland: Pywall config to change theme with wallpaper. fuzzel tools included inside Scripts/.",
+        stack: ["mangoWC", "lua", "shell", "nixOs", "wayland", "waybar", "dunst", "fuzzel", "foot", "nvim", "pywall"],
+        meta: '<a href="https://github.com/Cobs-0/Mango-WC-dotfiles" target="_blank" rel="noopener">source ></a>',
         hasImage: false
       },
       {
-        name: "screenshot-copy",
-        tagline: "Custom screenshot-to-clipboard pipeline",
+        name: "Fish Adventure",
+        tagline: "Text based adventure game and engine",
         status: "open",
-        body: "A small script for the Hyprland ecosystem that captures a region or window straight to the clipboard with a keybind. Part of the dotfiles repo, kept as a standalone script for portability.",
-        stack: ["bash", "hyprland", "wl-clipboard"],
-        meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
-        hasImage: false
+        body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, inventory, quest, dialogue, notes and inventory systems.",
+        stack: ["fish", "linux", "gum", "pv"],
+        meta: '<a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a>',
+        hasImage: true
       },
       {
-        name: "project-three",
-        tagline: "one-line description of what it does",
-        status: "closed",
-        body: "Two or three sentences about the problem, the approach, and why it was interesting. Keep it terse — this site reads like a changelog, not a brochure.",
-        stack: ["rust", "placeholder"],
-        meta: 'Source closed. Details available on request.',
-        hasImage: false
+        name: "Turn Based Pirates",
+        tagline: "A turn based pirate game that can be played in browser",
+        status: "open",
+        body: "Inspired by Xcom and similar tactics games, this was my first real project using godot and can be played in your browser.",
+        stack: ["godot", "gdscript", "aseprite", "gimp"],
+        meta: '<span class="meta-links"><a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a> <a href="https://game.ciano.ovh" target="_blank" rel="noopener">play in browser ></a></span>',
+        hasImage: true
+      },
+      {
+        name: "Casino",
+        tagline: "Immersive sim and tycoon game.",
+        status: "wip",
+        body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
+        stack: ["godot", "gdscript", "blender"],
+        meta: 'Source closed. Blog will post updates.',
+        hasImage: true
       }
     ]
   },
   film: {
-    headerTag: "film & video",
-    headerSub: "Shorts, edits, and experiments in motion.",
+    headerTag: "Film & Video",
+    headerSub: "writing, directing, editing.",
     projects: [
       {
-        name: "short-film-one",
-        tagline: "one-line description of the piece",
+        name: "Ithe, Ithe, Ithe",
+        tagline: "Experimental short film",
         status: "open",
-        body: "Two or three sentences: what it is, what you shot it on, what you were trying to say or learn. Terse beats verbose.",
-        stack: ["premiere", "placeholder"],
-        meta: '<a href="#">watch →</a>',
-        hasImage: false
+        body: "This film explores the perils of drug abuse through it's unique visual language.",
+        stack: ["director", "writer", "video editor"],
+        meta: '<a href="https://youtu.be/J6VQ9CLsWmA" target="_blank" target="_blank">watch ></a>',
+        hasImage: true
       },
       {
-        name: "edit-reel",
-        tagline: "60-second reel of selected work",
+        name: "Fuaim",
+        tagline: "photo-roman short film written and directed by Christopher Hill.",
         status: "open",
-        body: "A fast cut across projects, synced to music. Replace this copy with something less generic.",
-        stack: ["davinci resolve", "placeholder"],
-        meta: '<a href="#">watch →</a>',
-        hasImage: false
+        body: "Using adobe premier pro I tied together sound and picture to create a cohesive vision within this still image film.",
+        stack: ["video editor", "sound designer"],
+        meta: '<a href="" target="_blank" target="_blank">watch ></a>',
+        hasImage: true
       },
       {
-        name: "project-three",
-        tagline: "one-line description of the piece",
+        name: "Shite",
+        tagline: "",
         status: "closed",
-        body: "Two or three sentences about the piece.",
-        stack: ["after effects", "placeholder"],
+        body: "",
+        stack: ["", ""],
         meta: 'Unavailable publicly. Screenings on request.',
-        hasImage: false
+        hasImage: true
       }
     ]
   }
@@ -311,7 +321,7 @@ function render(modeKey) {
   indexList.innerHTML = "";
   entries.innerHTML = "";
 
-  projects.forEach((p, i) => {
+projects.forEach((p, i) => {
     const li = document.createElement("li");
     li.innerHTML = `<span class="idx">${pad(i + 1)}.</span>
                     <span class="pname">${p.name}</span>
@@ -323,20 +333,32 @@ function render(modeKey) {
     });
     indexList.appendChild(li);
 
+    // 1. Handle CS badges (including W.I.P.) and hide badges in Film mode
+    const statusMap = {
+      open: { cls: "open", text: "Open source" },
+      closed: { cls: "closed", text: "Closed source" },
+      wip: { cls: "wip", text: "W.I.P." }
+    };
+    const badgeInfo = statusMap[p.status];
+    const badgeHtml = (modeKey === "cs" && badgeInfo)
+      ? `<span class="badge ${badgeInfo.cls}">${badgeInfo.text}</span>`
+      : "";
+
+    // 2. Switch label between "Position" and "Stack"
+    const stackLabel = modeKey === "film" ? "Position" : "Stack";
+
     const art = document.createElement("article");
     art.className = "project";
     art.id = `proj-${i}`;
-    const statusClass = p.status === "open" ? "open" : "closed";
-    const statusText = p.status === "open" ? "Open source" : "Closed source";
     art.innerHTML = `
       <div class="project-head">
         <h3>${pad(i + 1)} · ${p.name}</h3>
-        <span class="badge ${statusClass}">${statusText}</span>
+        ${badgeHtml}
       </div>
       <div class="project-tagline">${p.tagline}</div>
       <div class="project-body">${p.body}</div>
       <div class="stack">
-        <span class="stack-label">Stack</span>
+        <span class="stack-label">${stackLabel}</span>
         <ul>${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
       </div>
       ${p.meta ? `<div class="meta">${p.meta}</div>` : ""}
