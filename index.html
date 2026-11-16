@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ciano // systems & software</title>
+<title>ciano // portfolio</title>
 <style>
+  /* ---------- dark (Computer Science) ---------- */
   :root {
     --bg: #0b0d10;
     --fg: #c8ccd2;
@@ -14,29 +15,77 @@
     --orange: #e0af68;
     --line: #1f232a;
     --panel: #11141a;
-    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --chip-bg: #11141a;
+    --btn-border: #2a2f38;
+    --btn-active-bg: #1a1f28;
   }
+  /* ---------- light (Film) — cream, not white ---------- */
+  body.light {
+    --bg: #f3ecdd;
+    --fg: #33302a;
+    --dim: #8a8272;
+    --accent: #a34d2e;
+    --green: #4a7a3a;
+    --orange: #a3762a;
+    --line: #ddd3bf;
+    --panel: #ece4d2;
+    --chip-bg: #ece4d2;
+    --btn-border: #c9bda3;
+    --btn-active-bg: #e2d7c0;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--fg);
-    font-family: var(--mono);
+    font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
     font-size: 14px;
     line-height: 1.6;
     max-width: 860px;
     margin: 0 auto;
     padding: 48px 24px 96px;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
   /* ---------- header ---------- */
-  header { margin-bottom: 64px; }
+  header { margin-bottom: 48px; }
   .name { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
   .name .sep { color: var(--dim); font-weight: 400; }
   .tagline { color: var(--dim); margin-top: 4px; }
   .links { margin-top: 12px; display: flex; gap: 20px; font-size: 13px; }
+
+  /* ---------- mode switcher ---------- */
+  .mode-switch {
+    display: inline-flex;
+    gap: 0;
+    border: 1px solid var(--btn-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    font-size: 13px;
+  }
+  .mode-switch button {
+    font: inherit;
+    font-family: inherit;
+    background: transparent;
+    color: var(--dim);
+    border: none;
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+  .mode-switch button + button { border-left: 1px solid var(--btn-border); }
+  .mode-switch button:hover { color: var(--fg); }
+  .mode-switch button.active {
+    background: var(--btn-active-bg);
+    color: var(--fg);
+    font-weight: 700;
+  }
+  .mode-switch button.active.film::before { content: "● "; color: var(--accent); }
+  .mode-switch button.active.cs::before { content: "● "; color: var(--accent); }
 
   /* ---------- section labels ---------- */
   .section-label {
@@ -87,8 +136,8 @@
     border-radius: 3px;
     border: 1px solid;
   }
-  .badge.open { color: var(--green); border-color: #2b3a26; }
-  .badge.closed { color: var(--orange); border-color: #3a3226; }
+  .badge.open { color: var(--green); border-color: currentColor; opacity: 0.85; }
+  .badge.closed { color: var(--orange); border-color: currentColor; opacity: 0.85; }
   .project-tagline { color: var(--dim); margin-top: 2px; }
   .project-body { margin-top: 16px; max-width: 640px; color: var(--fg); }
   .stack { margin-top: 20px; }
@@ -97,13 +146,12 @@
   .stack li {
     font-size: 12px;
     color: var(--fg);
-    background: var(--panel);
+    background: var(--chip-bg);
     border: 1px solid var(--line);
     padding: 2px 10px;
     border-radius: 3px;
   }
   .meta { margin-top: 20px; font-size: 13px; color: var(--dim); }
-  .meta a { color: var(--accent); }
   .thumb {
     margin-top: 24px;
     max-width: 640px;
@@ -111,7 +159,7 @@
     border-radius: 6px;
     overflow: hidden;
   }
-  .thumb img, .thumb svg { display: block; width: 100%; height: auto; }
+  .thumb img { display: block; width: 100%; height: auto; }
   .thumb .placeholder {
     aspect-ratio: 16/9;
     display: flex;
@@ -120,8 +168,7 @@
     color: var(--dim);
     font-size: 13px;
     background:
-      repeating-linear-gradient(45deg, transparent 0 12px, #13172066 12px 24px),
-      var(--panel);
+      repeating-linear-gradient(45deg, transparent 0 12px, var(--panel) 12px 24px);
   }
 
   footer {
@@ -145,14 +192,20 @@
 <body>
 
 <header>
-  <div class="name">ciano <span class="sep">//</span> systems &amp; software</div>
-  <div class="tagline">Linux, tooling, and things built for the fun of it.</div>
+  <div class="name">ciano <span class="sep">//</span> <span id="header-tag">systems &amp; software</span></div>
+  <div class="tagline" id="header-sub">Linux, tooling, and things built for the fun of it.</div>
   <nav class="links">
     <a href="#projects">projects</a>
     <a href="https://github.com/" target="_blank" rel="noopener">github</a>
     <a href="mailto:you@example.com">email</a>
   </nav>
 </header>
+
+<!-- ================= MODE SWITCHER ================= -->
+<div class="mode-switch" role="tablist" aria-label="portfolio mode">
+  <button id="btn-film" class="film" role="tab">Film</button>
+  <button id="btn-cs" class="cs active" role="tab">Computer Science</button>
+</div>
 
 <!-- ================= INDEX ================= -->
 <div class="section-label" id="projects">
@@ -162,7 +215,7 @@
 
 <ol class="index-list" id="index-list"></ol>
 
-<!-- ================= ENTRIES (edit these) ================= -->
+<!-- ================= ENTRIES ================= -->
 <div id="entries"></div>
 
 <footer>
@@ -171,96 +224,143 @@
 </footer>
 
 <script>
-const projects = [
-  {
-    name: "dotfiles",
-    tagline: "Hyprland / Wayland desktop configuration",
-    status: "open",
-    body: "Personal Linux desktop setup centered on Hyprland on Wayland: kitty terminal, yazi file manager, fuzzel launcher, waybar status bar. Config migrated from hyprlang to the new Lua configuration format in late 2026. Dual-monitor setup with HDR support on the primary display.",
-    stack: ["hyprland", "lua", "wayland", "kitty", "waybar"],
-    meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
-    hasImage: false
+const modes = {
+  cs: {
+    headerTag: "systems & software",
+    headerSub: "Linux, tooling, and things built for the fun of it.",
+    projects: [
+      {
+        name: "dotfiles",
+        tagline: "Hyprland / Wayland desktop configuration",
+        status: "open",
+        body: "Personal Linux desktop setup centered on Hyprland on Wayland: kitty terminal, yazi file manager, fuzzel launcher, waybar status bar. Config migrated from hyprlang to the new Lua configuration format in late 2026. Dual-monitor setup with HDR support on the primary display.",
+        stack: ["hyprland", "lua", "wayland", "kitty", "waybar"],
+        meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
+        hasImage: false
+      },
+      {
+        name: "screenshot-copy",
+        tagline: "Custom screenshot-to-clipboard pipeline",
+        status: "open",
+        body: "A small script for the Hyprland ecosystem that captures a region or window straight to the clipboard with a keybind. Part of the dotfiles repo, kept as a standalone script for portability.",
+        stack: ["bash", "hyprland", "wl-clipboard"],
+        meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
+        hasImage: false
+      },
+      {
+        name: "project-three",
+        tagline: "one-line description of what it does",
+        status: "closed",
+        body: "Two or three sentences about the problem, the approach, and why it was interesting. Keep it terse — this site reads like a changelog, not a brochure.",
+        stack: ["rust", "placeholder"],
+        meta: 'Source closed. Details available on request.',
+        hasImage: false
+      }
+    ]
   },
-  {
-    name: "screenshot-copy",
-    tagline: "Custom screenshot-to-clipboard pipeline",
-    status: "open",
-    body: "A small script for the Hyprland ecosystem that captures a region or window straight to the clipboard with a keybind. Part of the dotfiles repo, kept as a standalone script for portability.",
-    stack: ["bash", "hyprland", "wl-clipboard"],
-    meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
-    hasImage: false
-  },
-  {
-    name: "project-three",
-    tagline: "one-line description of what it does",
-    status: "closed",
-    body: "Two or three sentences about the problem, the approach, and why it was interesting. Keep it terse — this site reads like a changelog, not a brochure.",
-    stack: ["rust", "placeholder"],
-    meta: 'Source closed. Details available on request.',
-    hasImage: false
-  },
-  {
-    name: "project-four",
-    tagline: "one-line description of what it does",
-    status: "open",
-    body: "Two or three sentences about the problem, the approach, and why it was interesting.",
-    stack: ["go", "placeholder"],
-    meta: '<a href="#">source →</a>',
-    hasImage: false
-  },
-  {
-    name: "project-five",
-    tagline: "one-line description of what it does",
-    status: "open",
-    body: "Two or three sentences about the problem, the approach, and why it was interesting.",
-    stack: ["python", "placeholder"],
-    meta: '<a href="#">source →</a>',
-    hasImage: false
+  film: {
+    headerTag: "film & video",
+    headerSub: "Shorts, edits, and experiments in motion.",
+    projects: [
+      {
+        name: "short-film-one",
+        tagline: "one-line description of the piece",
+        status: "open",
+        body: "Two or three sentences: what it is, what you shot it on, what you were trying to say or learn. Terse beats verbose.",
+        stack: ["premiere", "placeholder"],
+        meta: '<a href="#">watch →</a>',
+        hasImage: false
+      },
+      {
+        name: "edit-reel",
+        tagline: "60-second reel of selected work",
+        status: "open",
+        body: "A fast cut across projects, synced to music. Replace this copy with something less generic.",
+        stack: ["davinci resolve", "placeholder"],
+        meta: '<a href="#">watch →</a>',
+        hasImage: false
+      },
+      {
+        name: "project-three",
+        tagline: "one-line description of the piece",
+        status: "closed",
+        body: "Two or three sentences about the piece.",
+        stack: ["after effects", "placeholder"],
+        meta: 'Unavailable publicly. Screenings on request.',
+        hasImage: false
+      }
+    ]
   }
-];
+};
+// =======================================================
 
-// ---------- render ----------
 const pad = n => String(n).padStart(2, "0");
-
 const indexList = document.getElementById("index-list");
 const entries = document.getElementById("entries");
-document.getElementById("index-count").textContent =
-  `${projects.length} curated records`;
+const btnFilm = document.getElementById("btn-film");
+const btnCs = document.getElementById("btn-cs");
 
-projects.forEach((p, i) => {
-  const li = document.createElement("li");
-  li.innerHTML = `<span class="idx">${pad(i + 1)}.</span>
-                  <span class="pname">${p.name}</span>
-                  <span class="ptag">${p.tagline}</span>`;
-  li.addEventListener("click", () => {
-    document.querySelectorAll(".index-list li").forEach(el => el.classList.remove("active"));
-    li.classList.add("active");
-    document.getElementById(`proj-${i}`).scrollIntoView({ behavior: "smooth", block: "start" });
+function render(modeKey) {
+  const mode = modes[modeKey];
+  const projects = mode.projects;
+
+  document.getElementById("header-tag").textContent = mode.headerTag;
+  document.getElementById("header-sub").textContent = mode.headerSub;
+  document.getElementById("index-count").textContent = projects.length + " curated records";
+
+  indexList.innerHTML = "";
+  entries.innerHTML = "";
+
+  projects.forEach((p, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="idx">${pad(i + 1)}.</span>
+                    <span class="pname">${p.name}</span>
+                    <span class="ptag">${p.tagline}</span>`;
+    li.addEventListener("click", () => {
+      document.querySelectorAll(".index-list li").forEach(el => el.classList.remove("active"));
+      li.classList.add("active");
+      document.getElementById(`proj-${i}`).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    indexList.appendChild(li);
+
+    const art = document.createElement("article");
+    art.className = "project";
+    art.id = `proj-${i}`;
+    const statusClass = p.status === "open" ? "open" : "closed";
+    const statusText = p.status === "open" ? "Open source" : "Closed source";
+    art.innerHTML = `
+      <div class="project-head">
+        <h3>${pad(i + 1)} · ${p.name}</h3>
+        <span class="badge ${statusClass}">${statusText}</span>
+      </div>
+      <div class="project-tagline">${p.tagline}</div>
+      <div class="project-body">${p.body}</div>
+      <div class="stack">
+        <span class="stack-label">Stack</span>
+        <ul>${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      ${p.meta ? `<div class="meta">${p.meta}</div>` : ""}
+      <div class="thumb">${p.hasImage
+        ? `<img src="img/${p.name}.png" alt="${p.name} still">`
+        : `<div class="placeholder">stills: img/${p.name}.png</div>`}</div>`;
+    entries.appendChild(art);
   });
-  indexList.appendChild(li);
+}
 
-  const art = document.createElement("article");
-  art.className = "project";
-  art.id = `proj-${i}`;
-  const statusClass = p.status === "open" ? "open" : "closed";
-  const statusText = p.status === "open" ? "Open source" : "Closed source";
-  art.innerHTML = `
-    <div class="project-head">
-      <h3>${pad(i + 1)} · ${p.name}</h3>
-      <span class="badge ${statusClass}">${statusText}</span>
-    </div>
-    <div class="project-tagline">${p.tagline}</div>
-    <div class="project-body">${p.body}</div>
-    <div class="stack">
-      <span class="stack-label">Stack</span>
-      <ul>${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
-    </div>
-    ${p.meta ? `<div class="meta">${p.meta}</div>` : ""}
-    <div class="thumb">${p.hasImage
-      ? `<img src="img/${p.name}.png" alt="${p.name} screenshot">`
-      : `<div class="placeholder">screenshot: img/${p.name}.png</div>`}</div>`;
-  entries.appendChild(art);
-});
+function setMode(modeKey) {
+  const light = modeKey === "film";
+  document.body.classList.toggle("light", light);
+  btnFilm.classList.toggle("active", light);
+  btnCs.classList.toggle("active", !light);
+  localStorage.setItem("portfolio-mode", modeKey);
+  render(modeKey);
+}
+
+btnFilm.addEventListener("click", () => setMode("film"));
+btnCs.addEventListener("click", () => setMode("cs"));
+
+// restore last choice, default to dark / CS
+setMode(localStorage.getItem("portfolio-mode") || "cs");
 </script>
 </body>
 </html>
