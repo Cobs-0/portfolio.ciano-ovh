@@ -1,10 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
-    <link href="css/style.css" rel="stylesheet">
-  </head>
-  <body>
-    <div>hello world</div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ciano // systems & software</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --fg: #c8ccd2;
+    --dim: #6b7280;
+    --accent: #7aa2f7;
+    --green: #9ece6a;
+    --orange: #e0af68;
+    --line: #1f232a;
+    --panel: #11141a;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- header ---------- */
+  header { margin-bottom: 64px; }
+  .name { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+  .name .sep { color: var(--dim); font-weight: 400; }
+  .tagline { color: var(--dim); margin-top: 4px; }
+  .links { margin-top: 12px; display: flex; gap: 20px; font-size: 13px; }
+
+  /* ---------- section labels ---------- */
+  .section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+  .section-label h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--fg);
+  }
+  .section-label span { color: var(--dim); font-size: 12px; }
+
+  /* ---------- index ---------- */
+  .index-list { list-style: none; margin-bottom: 72px; }
+  .index-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .index-list li:hover, .index-list li.active { background: var(--panel); }
+  .index-list li.active .idx { color: var(--accent); }
+  .idx { color: var(--dim); min-width: 2.2em; }
+  .pname { color: var(--fg); font-weight: 600; white-space: nowrap; }
+  .ptag { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pname:hover { color: var(--accent); }
+
+  /* ---------- project entries ---------- */
+  article.project {
+    border-top: 1px solid var(--line);
+    padding: 40px 0 56px;
+  }
+  .project-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .project-head h3 { font-size: 17px; font-weight: 700; }
+  .badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .badge.open { color: var(--green); border-color: #2b3a26; }
+  .badge.closed { color: var(--orange); border-color: #3a3226; }
+  .project-tagline { color: var(--dim); margin-top: 2px; }
+  .project-body { margin-top: 16px; max-width: 640px; color: var(--fg); }
+  .stack { margin-top: 20px; }
+  .stack-label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
+  .stack ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .stack li {
+    font-size: 12px;
+    color: var(--fg);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+  .meta { margin-top: 20px; font-size: 13px; color: var(--dim); }
+  .meta a { color: var(--accent); }
+  .thumb {
+    margin-top: 24px;
+    max-width: 640px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .thumb img, .thumb svg { display: block; width: 100%; height: auto; }
+  .thumb .placeholder {
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dim);
+    font-size: 13px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 12px, #13172066 12px 24px),
+      var(--panel);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    color: var(--dim);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .ptag { display: none; }
+    body { padding-top: 32px; }
+  }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<header>
+  <div class="name">ciano <span class="sep">//</span> systems &amp; software</div>
+  <div class="tagline">Linux, tooling, and things built for the fun of it.</div>
+  <nav class="links">
+    <a href="#projects">projects</a>
+    <a href="https://github.com/" target="_blank" rel="noopener">github</a>
+    <a href="mailto:you@example.com">email</a>
+  </nav>
+</header>
+
+<!-- ================= INDEX ================= -->
+<div class="section-label" id="projects">
+  <h2>Projects</h2>
+  <span id="index-count"></span>
+</div>
+
+<ol class="index-list" id="index-list"></ol>
+
+<!-- ================= ENTRIES (edit these) ================= -->
+<div id="entries"></div>
+
+<footer>
+  <span>© 2026 ciano</span>
+  <span>built by hand · no frameworks</span>
+</footer>
+
+<script>
+const projects = [
+  {
+    name: "dotfiles",
+    tagline: "Hyprland / Wayland desktop configuration",
+    status: "open",
+    body: "Personal Linux desktop setup centered on Hyprland on Wayland: kitty terminal, yazi file manager, fuzzel launcher, waybar status bar. Config migrated from hyprlang to the new Lua configuration format in late 2026. Dual-monitor setup with HDR support on the primary display.",
+    stack: ["hyprland", "lua", "wayland", "kitty", "waybar"],
+    meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
+    hasImage: false
+  },
+  {
+    name: "screenshot-copy",
+    tagline: "Custom screenshot-to-clipboard pipeline",
+    status: "open",
+    body: "A small script for the Hyprland ecosystem that captures a region or window straight to the clipboard with a keybind. Part of the dotfiles repo, kept as a standalone script for portability.",
+    stack: ["bash", "hyprland", "wl-clipboard"],
+    meta: '<a href="https://github.com/" target="_blank" rel="noopener">source →</a>',
+    hasImage: false
+  },
+  {
+    name: "project-three",
+    tagline: "one-line description of what it does",
+    status: "closed",
+    body: "Two or three sentences about the problem, the approach, and why it was interesting. Keep it terse — this site reads like a changelog, not a brochure.",
+    stack: ["rust", "placeholder"],
+    meta: 'Source closed. Details available on request.',
+    hasImage: false
+  },
+  {
+    name: "project-four",
+    tagline: "one-line description of what it does",
+    status: "open",
+    body: "Two or three sentences about the problem, the approach, and why it was interesting.",
+    stack: ["go", "placeholder"],
+    meta: '<a href="#">source →</a>',
+    hasImage: false
+  },
+  {
+    name: "project-five",
+    tagline: "one-line description of what it does",
+    status: "open",
+    body: "Two or three sentences about the problem, the approach, and why it was interesting.",
+    stack: ["python", "placeholder"],
+    meta: '<a href="#">source →</a>',
+    hasImage: false
+  }
+];
+
+// ---------- render ----------
+const pad = n => String(n).padStart(2, "0");
+
+const indexList = document.getElementById("index-list");
+const entries = document.getElementById("entries");
+document.getElementById("index-count").textContent =
+  `${projects.length} curated records`;
+
+projects.forEach((p, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="idx">${pad(i + 1)}.</span>
+                  <span class="pname">${p.name}</span>
+                  <span class="ptag">${p.tagline}</span>`;
+  li.addEventListener("click", () => {
+    document.querySelectorAll(".index-list li").forEach(el => el.classList.remove("active"));
+    li.classList.add("active");
+    document.getElementById(`proj-${i}`).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  indexList.appendChild(li);
+
+  const art = document.createElement("article");
+  art.className = "project";
+  art.id = `proj-${i}`;
+  const statusClass = p.status === "open" ? "open" : "closed";
+  const statusText = p.status === "open" ? "Open source" : "Closed source";
+  art.innerHTML = `
+    <div class="project-head">
+      <h3>${pad(i + 1)} · ${p.name}</h3>
+      <span class="badge ${statusClass}">${statusText}</span>
+    </div>
+    <div class="project-tagline">${p.tagline}</div>
+    <div class="project-body">${p.body}</div>
+    <div class="stack">
+      <span class="stack-label">Stack</span>
+      <ul>${p.stack.map(s => `<li>${s}</li>`).join("")}</ul>
+    </div>
+    ${p.meta ? `<div class="meta">${p.meta}</div>` : ""}
+    <div class="thumb">${p.hasImage
+      ? `<img src="img/${p.name}.png" alt="${p.name} screenshot">`
+      : `<div class="placeholder">screenshot: img/${p.name}.png</div>`}</div>`;
+  entries.appendChild(art);
+});
+</script>
+</body>
+</html>
