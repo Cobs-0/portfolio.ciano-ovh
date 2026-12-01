@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  (function () {
+    var mode = "cs";
+    try {
+      var saved = localStorage.getItem("portfolio_mode") || localStorage.getItem("mode");
+      if (saved === "film" || saved === "cs" || saved === "dev") {
+        mode = saved === "dev" ? "cs" : saved;
+      }
+    } catch (e) {}
+
+    var isFilm = mode === "film";
+    document.documentElement.dataset.mode = isFilm ? "film" : "dev";
+    document.documentElement.style.backgroundColor = isFilm ? "#f4efe6" : "#0e0e10";
+  })();
+</script>
+<style>
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background-color: #0e0e10;
+  }
+  html[data-mode="film"], html[data-mode="film"] body {
+    background-color: #f4efe6;
+  }
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ciano // portfolio</title>
@@ -13,11 +38,11 @@
 <!-- ================= TOP BAR ================= -->
 <nav class="topbar" aria-label="Primary navigation">
   <div class="topbar-inner">
-    <a href="index.html" class="brand">ciano<span class="brand-sep">.ovh</span></a>
+    <a href="/home" class="brand">ciano<span class="brand-sep">.ovh</span></a>
     <div class="nav-links">
-      <a href="index.html" class="nav-link active" aria-current="page">Home</a>
-      <a href="blog.html" class="nav-link">Blog</a>
-      <a href="contact.html" class="nav-link">Contact Me</a>
+      <a href="/home" class="nav-link active" aria-current="page">Home</a>
+      <a href="/blog" class="nav-link">Blog</a>
+      <a href="/contact" class="nav-link">Contact Me</a>
     </div>
   </div>
 </nav>
@@ -42,7 +67,7 @@
         </svg>
         <span>GitHub</span>
       </a>
-      <a href="contact.html" class="btn-secondary">
+      <a href="/contact" class="btn-secondary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect width="20" height="16" x="2" y="4" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
