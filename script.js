@@ -255,7 +255,7 @@ function render(modeKey) {
         </div>
         <div class="project-details">
           ${p.tagline ? `<div class="project-tagline">${p.tagline}</div>` : ""}
-          ${p.body ? `<div class="project-body">${p.body}</div>` : ""}
+          ${p.body ? `<div class="project-body">${renderRichText(p.body)}</div>` : ""}
           ${validStack.length ? `
           <div class="stack">
             <span class="stack-label">${stackLabel}</span>
