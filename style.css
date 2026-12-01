@@ -16,7 +16,10 @@
   --btn-active-bg: rgba(26, 31, 40, 0.92);
   --font-display: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-body: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --topbar-height: 58px;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 /* ---------- light (Film) ---------- */
 body.light {
@@ -458,7 +461,7 @@ body.light .mode-switch button.active {
 /* Left sticky sidebar */
 .sidebar-index {
   position: sticky;
-  top: 32px;
+  top: calc(var(--topbar-height) + 16px);
   background: var(--panel);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line);
@@ -536,7 +539,7 @@ article.project {
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
-  scroll-margin-top: 32px;
+  scroll-margin-top: calc(var(--topbar-height) + 20px);
   transition: border-color 0.2s ease;
 }
 article.project.active-card {

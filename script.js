@@ -1,3 +1,5 @@
+const STORAGE_KEY = "portfolio-mode";
+
 const modes = {
   cs: {
     headerTag: "Systems & Software",
@@ -50,7 +52,7 @@ const modes = {
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust. additions includ a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
         meta: "Source closed. Blog will post updates.",
-        hasImage: true,
+        hasImage: true
       },
       {
         name: "Casino",
@@ -58,7 +60,7 @@ const modes = {
         status: "wip",
         body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
         stack: ["godot", "gdscript", "blender", "gimp"],
-        meta: 'Source closed. Blog will post updates.',
+        meta: "Source closed. Blog will post updates.",
         hasImage: true
       }
     ]
@@ -104,7 +106,7 @@ const modes = {
         status: "closed",
         body: "",
         stack: [],
-        meta: 'Ahahahah',
+        meta: "Ahahahah",
         hasImage: false
       }
     ]
@@ -118,6 +120,11 @@ const profileLines = document.getElementById("profile-lines");
 const notesList = document.getElementById("notes-list");
 const btnFilm = document.getElementById("btn-film");
 const btnCs = document.getElementById("btn-cs");
+
+const readSavedMode = () => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved === "film" || saved === "cs" ? saved : "cs";
+};
 
 const escapeHtml = (str) =>
   str.replace(/[&<>"']/g, (ch) => ({
@@ -271,25 +278,28 @@ function render(modeKey) {
   updateActiveOnScroll();
 }
 
-function setMode(modeKey) {
-  const light = modeKey === "film";
+function setMode(modeKey, shouldRender = true) {
+  const normalized = modeKey === "film" ? "film" : "cs";
+  const light = normalized === "film";
   document.body.classList.toggle("light", light);
   btnFilm.classList.toggle("active", light);
   btnCs.classList.toggle("active", !light);
-  localStorage.setItem("portfolio-mode", modeKey);
-  render(modeKey);
+  localStorage.setItem(STORAGE_KEY, normalized);
+  if (shouldRender) {
+    render(normalized);
+  }
 }
 
 const blogBox = document.getElementById("blog-box");
 if (blogBox) {
   blogBox.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
-    window.location.href = "blog.html";
+    window.location.href = "/blog";
   });
   blogBox.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      window.location.href = "blog.html";
+      window.location.href = "/blog";
     }
   });
 }
@@ -297,16 +307,14 @@ if (blogBox) {
 btnFilm.addEventListener("click", () => setMode("film"));
 btnCs.addEventListener("click", () => setMode("cs"));
 
-setMode(localStorage.getItem("portfolio-mode") || "cs");
-
 window.addEventListener("storage", (e) => {
   if (e.key === STORAGE_KEY && (e.newValue === "cs" || e.newValue === "film")) {
-    setMode(e.newValue, false);
+    setMode(e.newValue, true);
   }
 });
 
 window.addEventListener("pageshow", () => {
-  setMode(readSavedMode(), false);
+  setMode(readSavedMode(), true);
 });
 
-setMode(readSavedMode(), false);
+setMode(readSavedMode(), true);
