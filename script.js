@@ -44,6 +44,15 @@ const modes = {
         hasImage: true
       },
       {
+        name: "Little Writer",
+        tagline: "Incentivise your writing with this terminal buddy",
+        status: "wip",
+        body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust. additions includ a dynamic weather system and a multiplier which increases the quicker you type",
+        stack: ["rust", "json", "ratatui", "crossterm"],
+        meta: "Source closed. Blog will post updates.",
+        hasImage: true,
+      },
+      {
         name: "Casino",
         tagline: "Immersive sim and tycoon game.",
         status: "wip",
