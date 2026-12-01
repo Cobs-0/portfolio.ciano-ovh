@@ -119,6 +119,22 @@ const notesList = document.getElementById("notes-list");
 const btnFilm = document.getElementById("btn-film");
 const btnCs = document.getElementById("btn-cs");
 
+const escapeHtml = (str) =>
+  str.replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[ch]));
+
+function renderRichText(text = "") {
+  return escapeHtml(text).replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a class="inline-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+}
+
 function setActiveIndex(idx) {
   document.querySelectorAll(".index-list li").forEach((el, i) => {
     el.classList.toggle("active", i === idx);
