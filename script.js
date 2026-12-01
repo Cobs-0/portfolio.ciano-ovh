@@ -61,20 +61,7 @@ const modes = {
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust. additions includ a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
         meta: "Source closed. Blog will post updates.",
-<<<<<<< HEAD
         hasImage: true
-      },
-      {
-        name: "Casino",
-        tagline: "Immersive sim and tycoon game.",
-        status: "wip",
-        body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
-        stack: ["godot", "gdscript", "blender", "gimp"],
-        meta: "Source closed. Blog will post updates.",
-        hasImage: true
-=======
-        hasImage: true,
->>>>>>> origin
       }
     ]
   },
