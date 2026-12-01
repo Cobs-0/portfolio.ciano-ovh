@@ -19,21 +19,21 @@ const modes = {
     ],
     projects: [
       {
+        name: "Casino",
+        tagline: "Immersive sim and tycoon game.",
+        status: "wip",
+        body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
+        stack: ["godot", "gdscript", "blender", "gimp"],
+        meta: 'Source closed. Blog will post updates.',
+        hasImage: true
+      },
+      {
         name: "MangoWC dotfiles",
         tagline: "Wayland desktop configuration",
         status: "open",
         body: "Personal Linux desktop using MangoWC on Wayland: Pywall config to change theme with wallpaper. fuzzel tools included inside Scripts/.",
         stack: ["mangoWC", "lua", "shell", "nixOs", "wayland", "waybar", "dunst", "fuzzel", "foot", "nvim", "pywall"],
         meta: '<a href="https://github.com/Cobs-0/Mango-WC-dotfiles" target="_blank" rel="noopener">source ></a>',
-        hasImage: true
-      },
-      {
-        name: "Fish Adventure",
-        tagline: "Text based adventure game and engine",
-        status: "open",
-        body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems. Was mostly a learning experience for the fish shell and exploring what you could do with it.",
-        stack: ["fish", "linux", "gum", "pv"],
-        meta: '<a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a>',
         hasImage: true
       },
       {
@@ -46,12 +46,22 @@ const modes = {
         hasImage: true
       },
       {
+        name: "Fish Adventure",
+        tagline: "Text based adventure game and engine",
+        status: "open",
+        body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems. Was mostly a learning experience for the fish shell and exploring what you could do with it.",
+        stack: ["fish", "linux", "gum", "pv"],
+        meta: '<a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a>',
+        hasImage: true
+      },
+      {
         name: "Little Writer",
         tagline: "Incentivise your writing with this terminal buddy",
         status: "wip",
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust. additions includ a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
         meta: "Source closed. Blog will post updates.",
+<<<<<<< HEAD
         hasImage: true
       },
       {
@@ -62,6 +72,9 @@ const modes = {
         stack: ["godot", "gdscript", "blender", "gimp"],
         meta: "Source closed. Blog will post updates.",
         hasImage: true
+=======
+        hasImage: true,
+>>>>>>> origin
       }
     ]
   },
