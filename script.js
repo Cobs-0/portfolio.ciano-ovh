@@ -255,6 +255,20 @@ function setMode(modeKey) {
   render(modeKey);
 }
 
+const blogBox = document.getElementById("blog-box");
+if (blogBox) {
+  blogBox.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    window.location.href = "blog.html";
+  });
+  blogBox.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      window.location.href = "blog.html";
+    }
+  });
+}
+
 btnFilm.addEventListener("click", () => setMode("film"));
 btnCs.addEventListener("click", () => setMode("cs"));
 

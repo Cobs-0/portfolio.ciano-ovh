@@ -368,6 +368,16 @@ body.light .mode-switch button.active {
   color: var(--dim);
 }
 
+.bridge-card-link {
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.bridge-card-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--btn-active-bg);
+}
+
 .profile-lines {
   display: flex;
   flex-direction: column;

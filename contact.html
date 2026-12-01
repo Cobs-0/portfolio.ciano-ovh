@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ciano // contact</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<div class="custom-bg" aria-hidden="true"></div>
+
+<!-- ================= TOP BAR ================= -->
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">ciano<span class="brand-sep">.ovh</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link active" aria-current="page">Contact Me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= COMPACT HEADER + MODE TOGGLE ================= -->
+<div class="blog-bar">
+  <h1 class="blog-title">Contact Me</h1>
+
+  <div class="mini-toggle" role="tablist" aria-label="contact mode">
+    <button id="btn-film" class="mini-btn" role="tab" aria-selected="false">Film</button>
+    <button id="btn-cs" class="mini-btn active" role="tab" aria-selected="true">Dev</button>
+  </div>
+</div>
+
+<!-- ================= STANDALONE CONTACT FORM ================= -->
+<section class="contact-layout" aria-label="Contact form">
+  <form class="contact-card" id="contact-form" novalidate>
+    <!-- Honeypot field (hidden from users, traps bots) -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="website">Website</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="sender-name">Name</label>
+        <input type="text" id="sender-name" name="name" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label for="sender-email">Email</label>
+        <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" name="topic" placeholder="Systems / Tooling / Game Dev">
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" placeholder="Write your message..." required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn">Send message</button>
+      <span class="direct-note">Direct: <a href="mailto:cianob7@gmail.com">cianob7@gmail.com</a></span>
+    </div>
+
+    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<footer>
+  <span>© 2026 Cian O'Brien</span>
+  <span>built by hand · no frameworks</span>
+</footer>
+
+<script src="contact.js"></script>
+</body>
+</html>
