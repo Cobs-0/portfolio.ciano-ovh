@@ -95,18 +95,18 @@ const modes = {
         name: "Fuaim",
         tagline: "Photo-roman short film.",
         status: "open",
-        body: "Written and directed by Christopher Hill. Using adobe premier pro I tied together sound and picture to create a cohesive vision within this still image film.",
+        body: "Written and directed by Christopher Hill. Using Adobe Premier Pro I tied together sound and picture to create a cohesive vision within this still image film.",
         stack: ["video editor", "sound designer"],
         meta: '<a href="https://christopherhillfilm.weebly.com/" target="_blank" rel="noopener">watch ></a>',
         hasImage: true
       },
       {
-        name: "Shite",
-        tagline: "",
-        status: "closed",
-        body: "",
-        stack: [],
-        meta: "Ahahahah",
+        name: "The One & Only Billy Shears",
+        tagline: "An alternate history comedy.",
+        status: "open",
+        body: "Once again working with Christopher Hill I took charge of the editing process and VFX.",
+        stack: ["video editor", "vfx", "sound designer"],
+        meta: '<a href="https://christopherhillfilm.weebly.com/" target="_blank" rel="noopener">watch ></a>',
         hasImage: false
       }
     ]
