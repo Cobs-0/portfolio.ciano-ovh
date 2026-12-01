@@ -3,26 +3,21 @@
 <head>
 <script>
   (function () {
-    var mode = "cs";
     try {
-      var saved = localStorage.getItem("portfolio_mode") || localStorage.getItem("mode");
-      if (saved === "film" || saved === "cs" || saved === "dev") {
-        mode = saved === "dev" ? "cs" : saved;
+      var raw = localStorage.getItem("portfolio_mode") || localStorage.getItem("mode") || localStorage.getItem("theme") || "";
+      if (raw === "film" || raw === "light") {
+        document.documentElement.classList.add("film");
+        document.documentElement.dataset.mode = "film";
+        document.documentElement.style.backgroundColor = "#f4efe6";
       }
     } catch (e) {}
-
-    var isFilm = mode === "film";
-    document.documentElement.dataset.mode = isFilm ? "film" : "dev";
-    document.documentElement.style.backgroundColor = isFilm ? "#f4efe6" : "#0e0e10";
   })();
 </script>
 <style>
-  html, body {
-    margin: 0;
-    min-height: 100%;
-    background-color: #0e0e10;
-  }
-  html[data-mode="film"], html[data-mode="film"] body {
+  html.film,
+  html[data-mode="film"],
+  html.film body,
+  html[data-mode="film"] body {
     background-color: #f4efe6;
   }
 </style>
