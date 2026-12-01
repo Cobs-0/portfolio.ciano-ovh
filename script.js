@@ -16,7 +16,7 @@ const modes = {
         name: "Fish Adventure",
         tagline: "Text based adventure game and engine",
         status: "open",
-        body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems.",
+        body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems. Was mostly a learning experience for the fish shell and exploring what you could do with it.",
         stack: ["fish", "linux", "gum", "pv"],
         meta: '<a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a>',
         hasImage: true
@@ -35,7 +35,7 @@ const modes = {
         tagline: "Immersive sim and tycoon game.",
         status: "wip",
         body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
-        stack: ["godot", "gdscript", "blender"],
+        stack: ["godot", "gdscript", "blender", "gimp"],
         meta: 'Source closed. Blog will post updates.',
         hasImage: true
       }
@@ -47,7 +47,7 @@ const modes = {
     projects: [
       {
         name: "Ithe, Ithe, Ithe",
-        tagline: "Experimental short film",
+        tagline: "Experimental short film.",
         status: "open",
         body: "This film explores the perils of drug abuse through it's unique visual language.",
         stack: ["director", "writer", "video editor"],
@@ -56,12 +56,12 @@ const modes = {
       },
       {
         name: "Fuaim",
-        tagline: "Photo-roman short film written and directed by Christopher Hill.",
+        tagline: "Photo-roman short film.",
         status: "open",
-        body: "Using adobe premier pro I tied together sound and picture to create a cohesive vision within this still image film.",
+        body: "Written and directed by Christopher Hill. Using adobe premier pro I tied together sound and picture to create a cohesive vision within this still image film.",
         stack: ["video editor", "sound designer"],
-        meta: '<a href="" target="_blank" rel="noopener">watch ></a>',
-        hasImage: false
+        meta: '<a href="https://christopherhillfilm.weebly.com/" target="_blank" rel="noopener">watch ></a>',
+        hasImage: true
       },
       {
         name: "Shite",
