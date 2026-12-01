@@ -1,26 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  (function () {
-    try {
-      var raw = localStorage.getItem("portfolio_mode") || localStorage.getItem("mode") || localStorage.getItem("theme") || "";
-      if (raw === "film" || raw === "light") {
-        document.documentElement.classList.add("film");
-        document.documentElement.dataset.mode = "film";
-        document.documentElement.style.backgroundColor = "#f4efe6";
-      }
-    } catch (e) {}
-  })();
-</script>
-<style>
-  html.film,
-  html[data-mode="film"],
-  html.film body,
-  html[data-mode="film"] body {
-    background-color: #f4efe6;
-  }
-</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ciano // portfolio</title>
