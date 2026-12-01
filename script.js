@@ -1,7 +1,20 @@
 const modes = {
   cs: {
     headerTag: "Systems & Software",
-    headerSub: "linux, tooling and game dev.",
+    headerSub: "I build tools, tuis, servers, and games.",
+    headerCta: "Check out the builds below or reach out to collaborate.",
+    profileTag: "CS / DEV",
+    notesTag: "DEV LOGS",
+    profile: [
+      { key: "Focus", val: "Linux, Tooling, Game-dev" },
+      { key: "In flight", val: "Godot 3D immersive sim" },
+      { key: "Approach", val: "Small, readable tools without bloat" }
+    ],
+    notes: [
+      { title: "Casino devlog: 3D layout & mood studies", date: "WIP" },
+      { title: "Fish Adventure: RPG mechanics in the shell", date: "Open" },
+      { title: "Home Server", date: "Dotfiles" }
+    ],
     projects: [
       {
         name: "MangoWC dotfiles",
@@ -27,7 +40,7 @@ const modes = {
         status: "open",
         body: "Inspired by Xcom and similar tactics games, this was my first real project using godot and can be played in your browser.",
         stack: ["godot", "gdscript", "aseprite", "gimp"],
-        meta: '<span class="meta-links"><a href="https://github.com/Cobs-0/fish-adventure" target="_blank" rel="noopener">source ></a> <a href="https://game.ciano.ovh" target="_blank" rel="noopener">play in browser ></a></span>',
+        meta: '<span class="meta-links"><a href="https://github.com/Cobs-0/Turn-Based-Pirates" target="_blank" rel="noopener">source ></a> <a href="https://game.ciano.ovh" target="_blank" rel="noopener">play in browser ></a></span>',
         hasImage: true
       },
       {
@@ -43,7 +56,20 @@ const modes = {
   },
   film: {
     headerTag: "Film & Video",
-    headerSub: "writing, directing and editing.",
+    headerSub: "I write, direct, and edit short films and visual projects.",
+    headerCta: "Browse projects below or get in touch.",
+    profileTag: "FILM / VIDEO",
+    notesTag: "FILM NOTES",
+    profile: [
+      { key: "Roles", val: "Writer, Director, Video editor, VFX" },
+      { key: "Formats", val: "Shorts films, VFX" },
+      { key: "Tools", val: "Premiere Pro, After Effects, DaVinci, Blender" }
+    ],
+    notes: [
+      { title: "Ithe, Ithe, Ithe — visual language & pacing", date: "Short" },
+      { title: "Fuaim — editing still frames with sound", date: "Photo-roman" },
+      { title: "New visual experiments & screen notes", date: "Archive" }
+    ],
     projects: [
       {
         name: "Ithe, Ithe, Ithe",
@@ -79,6 +105,8 @@ const modes = {
 const pad = n => String(n).padStart(2, "0");
 const indexList = document.getElementById("index-list");
 const entries = document.getElementById("entries");
+const profileLines = document.getElementById("profile-lines");
+const notesList = document.getElementById("notes-list");
 const btnFilm = document.getElementById("btn-film");
 const btnCs = document.getElementById("btn-cs");
 
@@ -134,8 +162,25 @@ function render(modeKey) {
 
   document.getElementById("header-tag").textContent = mode.headerTag;
   document.getElementById("header-sub").textContent = mode.headerSub;
+  document.getElementById("header-cta").textContent = mode.headerCta;
+  document.getElementById("profile-tag").textContent = mode.profileTag;
+  document.getElementById("notes-tag").textContent = mode.notesTag;
   document.getElementById("projects-count").textContent = projects.length + " records";
   document.getElementById("sidebar-num").textContent = projects.length;
+
+  profileLines.innerHTML = mode.profile.map(row => `
+    <div class="profile-row">
+      <span class="profile-key">${row.key}</span>
+      <span class="profile-val">${row.val}</span>
+    </div>
+  `).join("");
+
+  notesList.innerHTML = mode.notes.map(note => `
+    <li class="note-item">
+      <span class="note-title">${note.title}</span>
+      <span class="note-date">${note.date}</span>
+    </li>
+  `).join("");
 
   indexList.innerHTML = "";
   entries.innerHTML = "";
@@ -214,3 +259,15 @@ btnFilm.addEventListener("click", () => setMode("film"));
 btnCs.addEventListener("click", () => setMode("cs"));
 
 setMode(localStorage.getItem("portfolio-mode") || "cs");
+
+window.addEventListener("storage", (e) => {
+  if (e.key === STORAGE_KEY && (e.newValue === "cs" || e.newValue === "film")) {
+    setMode(e.newValue, false);
+  }
+});
+
+window.addEventListener("pageshow", () => {
+  setMode(readSavedMode(), false);
+});
+
+setMode(readSavedMode(), false);
