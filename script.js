@@ -6,20 +6,20 @@ const modes = {
     headerSub: "I write CLIs, TUIs, server setups, and games, focusing on fast, lightweight software without unnecessary bloat. Trying out new architectures and building things from scratch keeps the work new & fresh.",
     headerCta: "Check out the builds below or reach out to collaborate.",
     profileTag: "CS / DEV",
-    notesTag: "DEV LOGS",
+    notesTag: "Dates",
     profile: [
       { key: "Focus", val: "Linux, Tooling, Game-dev" },
       { key: "In Progress", val: "Godot 3D immersive sim" },
       { key: "Approach", val: "Lean, Readable tools & Complex game systems" }
     ],
     notes: [
-      { title: "Casino devlog: 3D layout & mood studies", date: "05/12/2026" },
+      { title: "Casino: The Vision", date: "05/12/2026" },
       { title: "Home server project", date: "04/12/2026" },
       { title: "Creation of ciano.ovh", date: "03/12/2026" }
     ],
     projects: [
       {
-        name: "Casino",
+        name: "Casino.",
         tagline: "Immersive sim and tycoon game.",
         status: "wip",
         body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
@@ -28,7 +28,7 @@ const modes = {
         hasImage: true
       },
       {
-        name: "MangoWC dotfiles",
+        name: "MangoWC dotfiles.",
         tagline: "Wayland desktop configuration",
         status: "open",
         body: "Personal Linux desktop using MangoWC on Wayland: Pywall config to change theme with wallpaper. fuzzel tools included inside Scripts/.",
@@ -37,7 +37,7 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Turn Based Pirates",
+        name: "Turn Based Pirates.",
         tagline: "Turn based pirate game that can be played in browser",
         status: "open",
         body: "Inspired by Xcom and similar tactics games, this was my first real project using godot and can be played in your browser.",
@@ -46,7 +46,7 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Fish Adventure",
+        name: "Fish Adventure.",
         tagline: "Text based adventure game and engine",
         status: "open",
         body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems. Was mostly a learning experience for the fish shell and exploring what you could do with it.",
@@ -55,7 +55,7 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Little Writer TUI",
+        name: "Little Writer TUI.",
         tagline: "Incentivise your writing with this terminal buddy",
         status: "wip",
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust that's available on all platforms. additions include a dynamic weather system and a multiplier which increases the quicker you type",
@@ -70,7 +70,7 @@ const modes = {
     headerSub: "I work across film, animation, and editing, choosing whichever medium fits the project best. Trying out new ideas and picking up different techniques along the way keeps the process interesting.",
     headerCta: "Browse projects below or get in touch.",
     profileTag: "FILM / VIDEO",
-    notesTag: "FILM NOTES",
+    notesTag: "Dates",
     profile: [
       { key: "Roles", val: "Writer, Director, Post-Production" },
       { key: "Formats", val: "Short films, Editing, VFX, Modeling, Animation" },
@@ -78,8 +78,8 @@ const modes = {
     ],
     notes: [
       { title: "Ithe, Ithe, Ithe - A Retrospective", date: "01/12/2026" },
-      { title: "Fuaim: editing still frames with sound", date: "Photo-roman" },
-      { title: "New visual experiments & screen notes", date: "Archive" }
+      { title: "Editing The One & Only Billy Shears", date: "03/12/2026" },
+      { title: "Relearning Avid", date: "06/12/2026" }
     ],
     projects: [
       {

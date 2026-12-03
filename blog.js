@@ -13,8 +13,8 @@ const blogData = {
           alt: "Blender Render of Dev and Film scenes",
           caption: "Blender Render of Dev and Film scenes" 
         },
-        "A website is always something I wanted but never knew what to put on it, But now I have a deadlinefor college that requires a portfolio website so while I'm at it I might as well do it right.",
-        "The site is coming together very well and has been more enjoyable than anticipated, JavaScript has been less irritating than I thought despite still having a few gripes and reing able to integrate blender renders lets me be creative along with the mode switcher and other features, this project has given me great joy along with the learning process of web-dev."
+        "A website is always something I wanted but never knew what to put on it, But now I have a deadline for college that requires a portfolio website so while I'm at it, I might as well do it right.",
+        "The site is coming together very well and has been more enjoyable than anticipated, JavaScript has been less irritating than I thought despite still having a few gripes and being able to integrate blender renders lets me be creative along with the mode switcher and other features, this project has given me great joy along with the learning process of web-dev."
       ]
     },
       {
@@ -23,7 +23,7 @@ const blogData = {
         tag: "Godot · Blender",
         excerpt: "Inspirations and features for the ongoing Casino project.",
         body: [
-                  "In the begining this project started out emulating the beloved gldsrc/source player movement system, including air_acceleration and all that fun stuff to allow bhopping and other movement tech. The <a href=\"https://github.com/id-Software/Quake\" target=\"_blank\" rel=\"noopener noreferrer\">Quake source code</a> was pivotal for this as I didn't really know where to start. But through reading the source code and emulating as best I could I got a great system down.",
+                  "In the begining this project started out emulating the beloved gldsrc/source player movement system, including air_acceleration and all that fun stuff to integrate bhopping and other movement tech. The <a href=\"https://github.com/id-Software/Quake\" target=\"_blank\" rel=\"noopener noreferrer\">Quake source code</a> was pivotal for this as I didn't really know where to start. But through reading the source code and emulating as best I could I got a great system down.",
                   "So I left the project for a few weeks to play <a href=\"https://mrdrnose.itch.io/votv\" target=\"_blank\" rel=\"noopener noreferrer\">Voices of the Void</a> until I got an idea for my own game, implementing an event system similar to Votv but instead of searching for galactic signals you simply run a dingy casino in a grounded but strange world.",
                   "The setting is somewhat inspired by Boris & Arkady Strugatski's \"<a href=\"https://en.wikipedia.org/wiki/The_Doomed_City\" target=\"_blank\" rel=\"noopener noreferrer\">The Doomed City</a>\" takes place in a sort of experiment ran by an unknown people.",
                   "The tone leans heavy, slightly worn, and atmospheric mixing with the emulated PS1 aesthetic (which could be another blog), combine to make cohesive vibe..."
@@ -57,28 +57,28 @@ const blogData = {
         title: "Ithe, Ithe, Ithe - A Retrospective",
         date: "01/12/2026",
         tag: "Directing · Editing",
-        excerpt: "Reviewing my Debut Project",
+        excerpt: "Reviewing my Debut Project.",
         body: [
           "As I look back at my directorial debut short film I see a film with a great concept and grabbing script but there are many aspects I would change if I were to go back in time."
         ]
       },
       {
-        title: "Fuaim: editing still frames with sound",
-        date: "Photo-roman",
+        title: "Editing The One & Only Billy Shears",
+        date: "03/12/2026",
         tag: "Editing · Sound",
-        excerpt: "Tying together sound design and still imagery in Premiere Pro for Christopher Hill's photo-roman.",
+        excerpt: "The Good, the Bad & Editing a 17 Minute college short film.",
         body: [
-          "Working on a photo-roman short means motion has to come from camera movement, cuts, and sound rather than continuous live-action video.",
-          "Layering room tone, effects, and audio cues in Premiere Pro helped lock the still frames into a single cohesive arc."
+          "",
+          ""
         ]
       },
       {
-        title: "Visual experiments & screen notes",
-        date: "Archive",
+        title: "Relearning Avid",
+        date: "06/12/2026",
         tag: "Notes",
-        excerpt: "Small observations on frame composition, sound texture, and upcoming ideas.",
+        excerpt: "Joining a post-production broadcast studio that uses Avid.",
         body: [
-          "A running place to collect rough ideas, test cuts, and notes on framing and audio before they turn into full pieces."
+          "Prior to starting my work experience in January I am relearning Avid, an editing program I haven't used since 2021..."
         ]
       }
     ]
