@@ -20,7 +20,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
+*
 /* ---------- light (Film) ---------- */
 body.light {
   --bg: #f3ecdd;
@@ -54,6 +54,7 @@ body::-webkit-scrollbar {
 
 body {
   position: relative;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
@@ -61,7 +62,7 @@ body {
   line-height: 1.7;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 64px 32px 120px;
+  padding: 110px 32px 120px; /* pushed down below topbar & hero */
   transition: background 0.25s ease, color 0.25s ease;
 }
 
@@ -71,7 +72,7 @@ body {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  overflow: hidden;
+  overflow: clip;
   background: var(--bg);
 }
 .custom-bg::after {
@@ -185,15 +186,18 @@ a:hover { text-decoration: underline; }
 .splash {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 56px;
-  padding: 36px 0 44px;
-  margin-bottom: 84px;
+  gap: clamp(24px, 4vw, 56px);
+  min-height: 52vh; /* gives room to center the hero block over the bg */
+  padding: 48px 0;
+  margin-bottom: 180px; /* pushes .bridge-grid clear of the hero bg */
 }
 
 .splash-content {
+  min-width: 0;
   max-width: 740px;
+  margin: auto 0;
 }
 
 .hero-name {
@@ -234,6 +238,51 @@ a:hover { text-decoration: underline; }
   font-size: 14px;
   line-height: 1.75;
   color: var(--fg);
+}
+
+body {
+  overflow-x: clip;
+}
+
+.hero-media-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 92vh;        /* taller container means way less horizontal side-cropping */
+  max-height: 960px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 42%; /* shifts the framing slightly right so the monitor & mug stay in frame */
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  image-rendering: pixelated;
+}
+
+.hero-media.active {
+  opacity: 0.55;
+}
+
+body.light .hero-media.active {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media {
+    display: none;
+  }
 }
 
 .splash-actions {
@@ -683,4 +732,6 @@ footer {
   font-size: 12px;
   display: flex;
   justify-content: space-between;
-  flex-
+  flex-wrap: wrap;
+  gap: 12px;
+}

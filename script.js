@@ -58,7 +58,7 @@ const modes = {
         name: "Little Writer",
         tagline: "Incentivise your writing with this terminal buddy",
         status: "wip",
-        body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust. additions includ a dynamic weather system and a multiplier which increases the quicker you type",
+        body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust that's available on all platforms. additions include a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
         meta: "Source closed. Blog will post updates.",
         hasImage: true
@@ -77,7 +77,7 @@ const modes = {
       { key: "Tools", val: "Premiere Pro, After Effects, DaVinci, Blender" }
     ],
     notes: [
-      { title: "Ithe, Ithe, Ithe — visual language & pacing", date: "Short" },
+      { title: "Ithe, Ithe, Ithe - A Retrospective", date: "01/12/2026" },
       { title: "Fuaim — editing still frames with sound", date: "Photo-roman" },
       { title: "New visual experiments & screen notes", date: "Archive" }
     ],
@@ -281,6 +281,12 @@ function render(modeKey) {
 function setMode(modeKey, shouldRender = true) {
   const normalized = modeKey === "film" ? "film" : "cs";
   const light = normalized === "film";
+  const vidDev = document.getElementById("hero-video-dev");
+  const vidFilm = document.getElementById("hero-video-film");
+  if (vidDev && vidFilm) {
+    vidDev.classList.toggle("active", !light);
+    vidFilm.classList.toggle("active", light);
+  }
   document.body.classList.toggle("light", light);
   btnFilm.classList.toggle("active", light);
   btnCs.classList.toggle("active", !light);

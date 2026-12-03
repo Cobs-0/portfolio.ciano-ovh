@@ -1,6 +1,22 @@
 const blogData = {
   cs: {
     posts: [
+    { 
+      title: "Creation of ciano.ovh",
+      date: "03/12/2026",
+      tag: "Html · Css · Javascript · Blender",
+      excerpt: "Something I put off for years.",
+      body: [
+        "As of 03/12/2026 I am rendering both background for Film and Dev modes giving me chance to write down my thoughts.",
+        { 
+          img: "Blog/RenderingBackground.png", 
+          alt: "Blender Render of Dev and Film scenes",
+          caption: "Blender Render of Dev and Film scenes" 
+        },
+        "A website is always something I wanted but never knew what to put on it or whether I even had the ability to make an engaging page.",
+        "The site is coming together very well and has been more enjoyable than anticipated, html, css and js have been more enjoyable than I thought despite still having a few gripes. Being able to integrate blender renders and in general be creative with the mode switcher and other features has given me great joy along with the learning process of web-dev."
+      ]
+    },
       {
         title: "Casino: 3D layout & mood studies",
         date: "WIP",
@@ -36,13 +52,12 @@ const blogData = {
   film: {
     posts: [
       {
-        title: "Ithe, Ithe, Ithe: visual language & pacing",
-        date: "Short",
-        tag: "Direction · Edit",
-        excerpt: "Building an experimental short film around visual motif and rhythm to explore drug abuse.",
+        title: "Ithe, Ithe, Ithe - A Retrospective",
+        date: "01/12/2026",
+        tag: "Directing · Editing",
+        excerpt: "Reviewing my Debut Project",
         body: [
-          "With an experimental short, visual motifs and cut rhythm carry weight that exposition doesn't need to spell out.",
-          "Shaping the edit was about letting recurring imagery and transitions build tension and consequence across the runtime."
+          "As I look back at my directorial debut short film I see a film with a great concept and grabbing script but there are many aspects I would change if I were to go back in time."
         ]
       },
       {
@@ -102,7 +117,20 @@ function renderReader(post, index) {
   readerTitle.textContent = post.title;
   readerTag.textContent = post.tag;
   readerSummary.textContent = post.excerpt;
-  readerBody.innerHTML = post.body.map(p => `<p>${p}</p>`).join("");
+  readerBody.innerHTML = post.body.map(block => {
+    if (typeof block === "string") {
+      return `<p>${block}</p>`;
+    }
+    if (block && block.img) {
+      return `
+        <figure class="post-figure">
+          <img src="${block.img}" alt="${block.alt || ""}" loading="lazy">
+          ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
+        </figure>
+      `;
+    }
+    return "";
+  }).join("");
 
   document.querySelectorAll(".post-tile").forEach((tile, i) => {
     const isSelected = i === index;
