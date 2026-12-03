@@ -13,9 +13,9 @@ const modes = {
       { key: "Approach", val: "Lean, Readable tools & Complex game systems" }
     ],
     notes: [
-      { title: "Casino: The Vision", date: "05/12/2026" },
-      { title: "Home server project", date: "04/12/2026" },
-      { title: "Creation of ciano.ovh", date: "03/12/2026" }
+      { title: "Creation of ciano.ovh", date: "03/12/2026" },
+      { title: "Casino: The Vision", date: "04/12/2026" },
+      { title: "Home server project", date: "05/12/2026" }
     ],
     projects: [
       {

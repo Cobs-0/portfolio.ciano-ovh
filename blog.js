@@ -23,10 +23,10 @@ const blogData = {
         tag: "Godot · Blender",
         excerpt: "Inspirations and features for the ongoing Casino project.",
         body: [
-                  "In the begining this project started out emulating the beloved gldsrc/source player movement system, including air_acceleration and all that fun stuff to integrate bhopping and other movement tech. The <a href=\"https://github.com/id-Software/Quake\" target=\"_blank\" rel=\"noopener noreferrer\">Quake source code</a> was pivotal for this as I didn't really know where to start. But through reading the source code and emulating as best I could I got a great system down.",
-                  "So I left the project for a few weeks to play <a href=\"https://mrdrnose.itch.io/votv\" target=\"_blank\" rel=\"noopener noreferrer\">Voices of the Void</a> until I got an idea for my own game, implementing an event system similar to Votv but instead of searching for galactic signals you simply run a dingy casino in a grounded but strange world.",
+                  "In the begining, this project started out emulating the beloved gldsrc/source player movement system, including air_acceleration and all that fun stuff to integrate bhopping and other movement tech. The <a href=\"https://github.com/id-Software/Quake\" target=\"_blank\" rel=\"noopener noreferrer\">Quake source code</a> was pivotal for this as I didn't really know where to start. But through reading the source code and emulating as best I could I got a great system down.",
+                  "So I left the project for a few weeks to play <a href=\"https://mrdrnose.itch.io/votv\" target=\"_blank\" rel=\"noopener noreferrer\">Voices of the Void</a> and was inspired by the event system Votv to create randomness and horror.",
                   "The setting is somewhat inspired by Boris & Arkady Strugatski's \"<a href=\"https://en.wikipedia.org/wiki/The_Doomed_City\" target=\"_blank\" rel=\"noopener noreferrer\">The Doomed City</a>\" takes place in a sort of experiment ran by an unknown people.",
-                  "The tone leans heavy, slightly worn, and atmospheric mixing with the emulated PS1 aesthetic (which could be another blog), combine to make cohesive vibe..."
+                  "The tone leans heavy, slightly worn, and atmospheric mixing with the emulated PS1 aesthetic (which could be another blog), combine to make cohesive vibe that suits the dingy casino the game centers around..."
         ]
       },
       {
