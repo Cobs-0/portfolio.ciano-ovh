@@ -3,19 +3,19 @@ const STORAGE_KEY = "portfolio-mode";
 const modes = {
   cs: {
     headerTag: "Systems & Software",
-    headerSub: "I build tools, tuis, servers, and games.",
+    headerSub: "I write CLIs, TUIs, server setups, and games, focusing on fast, lightweight software without unnecessary bloat. Trying out new architectures and building things from scratch keeps the work new & fresh.",
     headerCta: "Check out the builds below or reach out to collaborate.",
     profileTag: "CS / DEV",
     notesTag: "DEV LOGS",
     profile: [
       { key: "Focus", val: "Linux, Tooling, Game-dev" },
-      { key: "In flight", val: "Godot 3D immersive sim" },
-      { key: "Approach", val: "Small, readable tools without bloat" }
+      { key: "In Progress", val: "Godot 3D immersive sim" },
+      { key: "Approach", val: "Lean, Readable tools & Complex game systems" }
     ],
     notes: [
-      { title: "Casino devlog: 3D layout & mood studies", date: "WIP" },
-      { title: "Fish Adventure: RPG mechanics in the shell", date: "Open" },
-      { title: "Home Server", date: "Dotfiles" }
+      { title: "Casino devlog: 3D layout & mood studies", date: "05/12/2026" },
+      { title: "Home server project", date: "04/12/2026" },
+      { title: "Creation of ciano.ovh", date: "03/12/2026" }
     ],
     projects: [
       {
@@ -55,7 +55,7 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Little Writer",
+        name: "Little Writer TUI",
         tagline: "Incentivise your writing with this terminal buddy",
         status: "wip",
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust that's available on all platforms. additions include a dynamic weather system and a multiplier which increases the quicker you type",
@@ -67,18 +67,18 @@ const modes = {
   },
   film: {
     headerTag: "Film & Video",
-    headerSub: "I write, direct, and edit short films and visual projects.",
+    headerSub: "I work across film, animation, and editing, choosing whichever medium fits the project best. Trying out new ideas and picking up different techniques along the way keeps the process interesting.",
     headerCta: "Browse projects below or get in touch.",
     profileTag: "FILM / VIDEO",
     notesTag: "FILM NOTES",
     profile: [
-      { key: "Roles", val: "Writer, Director, Video editor, VFX" },
-      { key: "Formats", val: "Shorts films, VFX" },
+      { key: "Roles", val: "Writer, Director, Post-Production" },
+      { key: "Formats", val: "Short films, Editing, VFX, Modeling, Animation" },
       { key: "Tools", val: "Premiere Pro, After Effects, DaVinci, Blender" }
     ],
     notes: [
       { title: "Ithe, Ithe, Ithe - A Retrospective", date: "01/12/2026" },
-      { title: "Fuaim — editing still frames with sound", date: "Photo-roman" },
+      { title: "Fuaim: editing still frames with sound", date: "Photo-roman" },
       { title: "New visual experiments & screen notes", date: "Archive" }
     ],
     projects: [
@@ -86,7 +86,7 @@ const modes = {
         name: "Ithe, Ithe, Ithe",
         tagline: "Experimental short film.",
         status: "open",
-        body: "This film explores the perils of drug abuse through it's unique visual language.",
+        body: "This film explores the perils of drug abuse through a unique, fractured lens.",
         stack: ["director", "writer", "video editor"],
         meta: '<a href="https://youtu.be/J6VQ9CLsWmA" target="_blank" rel="noopener">watch ></a>',
         hasImage: true
@@ -104,10 +104,10 @@ const modes = {
         name: "The One & Only Billy Shears",
         tagline: "An alternate history comedy.",
         status: "open",
-        body: "Once again working with Christopher Hill I took charge of the editing process and VFX.",
+        body: "Once again working with Christopher Hill I was in charge of the editing process and VFX.",
         stack: ["video editor", "vfx", "sound designer"],
         meta: '<a href="https://christopherhillfilm.weebly.com/" target="_blank" rel="noopener">watch ></a>',
-        hasImage: false
+        hasImage: true
       }
     ]
   }

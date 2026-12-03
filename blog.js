@@ -7,46 +7,48 @@ const blogData = {
       tag: "Html · Css · Javascript · Blender",
       excerpt: "Something I put off for years.",
       body: [
-        "As of 03/12/2026 I am rendering both background for Film and Dev modes giving me chance to write down my thoughts.",
+        "As of 03/12/2026 I am rendering both background for Film and Dev modes giving me a chance to write down my thoughts.",
         { 
           img: "Blog/RenderingBackground.png", 
           alt: "Blender Render of Dev and Film scenes",
           caption: "Blender Render of Dev and Film scenes" 
         },
-        "A website is always something I wanted but never knew what to put on it or whether I even had the ability to make an engaging page.",
-        "The site is coming together very well and has been more enjoyable than anticipated, html, css and js have been more enjoyable than I thought despite still having a few gripes. Being able to integrate blender renders and in general be creative with the mode switcher and other features has given me great joy along with the learning process of web-dev."
+        "A website is always something I wanted but never knew what to put on it, But now I have a deadlinefor college that requires a portfolio website so while I'm at it I might as well do it right.",
+        "The site is coming together very well and has been more enjoyable than anticipated, JavaScript has been less irritating than I thought despite still having a few gripes and reing able to integrate blender renders lets me be creative along with the mode switcher and other features, this project has given me great joy along with the learning process of web-dev."
       ]
     },
       {
-        title: "Casino: 3D layout & mood studies",
-        date: "WIP",
+        title: "Casino: The Vision",
+        date: "04/12/2026",
         tag: "Godot · Blender",
-        excerpt: "Blocking out the dingy casino space and testing lighting mood inspired by The Doomed City.",
+        excerpt: "Inspirations and features for the ongoing Casino project.",
         body: [
-          "Starting a 3D immersive sim and tycoon project means getting the room proportions and sightlines right before writing complex simulation logic. I've been roughing out modular geometry in Blender and importing test scenes into Godot to see how shadows and cramped corridors feel.",
-          "The tone leans heavy, slightly worn, and atmospheric rather than bright or clinical—more on gameplay systems and economy tuning as the layout settles."
+                  "In the begining this project started out emulating the beloved gldsrc/source player movement system, including air_acceleration and all that fun stuff to allow bhopping and other movement tech. The <a href=\"https://github.com/id-Software/Quake\" target=\"_blank\" rel=\"noopener noreferrer\">Quake source code</a> was pivotal for this as I didn't really know where to start. But through reading the source code and emulating as best I could I got a great system down.",
+                  "So I left the project for a few weeks to play <a href=\"https://mrdrnose.itch.io/votv\" target=\"_blank\" rel=\"noopener noreferrer\">Voices of the Void</a> until I got an idea for my own game, implementing an event system similar to Votv but instead of searching for galactic signals you simply run a dingy casino in a grounded but strange world.",
+                  "The setting is somewhat inspired by Boris & Arkady Strugatski's \"<a href=\"https://en.wikipedia.org/wiki/The_Doomed_City\" target=\"_blank\" rel=\"noopener noreferrer\">The Doomed City</a>\" takes place in a sort of experiment ran by an unknown people.",
+                  "The tone leans heavy, slightly worn, and atmospheric mixing with the emulated PS1 aesthetic (which could be another blog), combine to make cohesive vibe..."
         ]
       },
       {
-        title: "Fish Adventure: RPG mechanics in the shell",
-        date: "Open",
-        tag: "Fish · Linux · gum",
-        excerpt: "What happens when you push a terminal RPG—inventory, quests, dialogue, and ASCII—into Fish shell.",
+        title: "Home server project",
+        date: "06/12/2026",
+        tag: "Docker · Raspberry Pi · Networking",
+        excerpt: "The wonderful world of homelabs.",
         body: [
-          "Fish Adventure started as a way to really learn the Fish shell and see how far interactive terminal state could go with lightweight helpers like gum and pv.",
-          "Structuring quests, notes, skills, and dialogue in plain text and scripts kept everything transparent and easy to tweak while I learned the quirks of the shell."
+          "I never thought I needed a homeserver, originally I just wanted pi-hole as my DNS but then I made a Jellyfin server, then a local git, then a wireguard setup and continued spiralling down the homelab rabbit hole.",
+        { 
+          img: "Blog/pi.jpg", 
+          alt: "Unserious homeserver",
+          caption: "Unserious homeserver" 
+        },
+          "It all started christmas of 2025 when my brother got me a Raspberry Pi 5...",
+        { 
+          img: "Blog/server.jpg", 
+          alt: "Serious homeserver",
+          caption: "Serious homeserver" 
+        }
         ]
       },
-      {
-        title: "MangoWC + Pywall wallpaper theming",
-        date: "Dotfiles",
-        tag: "Wayland · NixOS",
-        excerpt: "Keeping Wayland desktop styling cohesive when switching wallpapers and launcher scripts.",
-        body: [
-          "Pairing MangoWC with Pywall and small fuzzel scripts under Scripts/ lets the desktop palette track the wallpaper without heavyweight desktop environments.",
-          "Keeping configs modular makes it easier to iterate on Waybar, Dunst, and Foot together across NixOS rebuilds."
-        ]
-      }
     ]
   },
   film: {
@@ -63,7 +65,7 @@ const blogData = {
       {
         title: "Fuaim: editing still frames with sound",
         date: "Photo-roman",
-        tag: "Edit · Sound",
+        tag: "Editing · Sound",
         excerpt: "Tying together sound design and still imagery in Premiere Pro for Christopher Hill's photo-roman.",
         body: [
           "Working on a photo-roman short means motion has to come from camera movement, cuts, and sound rather than continuous live-action video.",

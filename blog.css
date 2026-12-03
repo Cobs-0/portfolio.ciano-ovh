@@ -228,6 +228,16 @@
   color: var(--muted);
 }
 
+.reader-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reader-body a:hover {
+  opacity: 0.85;
+}
+
 @media (max-width: 900px) {
   .post-selector-grid {
     grid-template-columns: 1fr;
