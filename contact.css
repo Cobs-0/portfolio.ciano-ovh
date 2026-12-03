@@ -1,3 +1,41 @@
+/* Top bar left cluster + sun toggle */
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.2s ease;
+}
+
+.icon-toggle:hover {
+  color: var(--fg);
+  background: var(--chip-bg);
+}
+
+body.light .icon-toggle {
+  color: var(--accent);
+}
+
 .contact-layout {
   max-width: 720px;
   margin-bottom: 96px;

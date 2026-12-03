@@ -3,10 +3,13 @@ const FORM_ENDPOINT = "/api/contact";
 
 const btnCs = document.getElementById("btn-cs");
 const btnFilm = document.getElementById("btn-film");
+const themeToggle = document.getElementById("theme-toggle");
 const form = document.getElementById("contact-form");
 const submitBtn = document.getElementById("submit-btn");
 const statusEl = document.getElementById("form-status");
 const topicInput = document.getElementById("topic");
+
+let currentMode = null;
 
 function readSavedMode() {
   try {
@@ -26,12 +29,21 @@ function writeSavedMode(modeKey) {
 function setMode(modeKey, persist = true) {
   const normalized = modeKey === "film" ? "film" : "cs";
   const isFilm = normalized === "film";
+  currentMode = normalized;
 
   document.body.classList.toggle("light", isFilm);
-  btnFilm.classList.toggle("active", isFilm);
-  btnCs.classList.toggle("active", !isFilm);
-  btnFilm.setAttribute("aria-selected", String(isFilm));
-  btnCs.setAttribute("aria-selected", String(!isFilm));
+
+  if (btnFilm && btnCs) {
+    btnFilm.classList.toggle("active", isFilm);
+    btnCs.classList.toggle("active", !isFilm);
+    btnFilm.setAttribute("aria-selected", String(isFilm));
+    btnCs.setAttribute("aria-selected", String(!isFilm));
+  }
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isFilm));
+    themeToggle.title = isFilm ? "Switch to Dev mode" : "Switch to Film mode";
+  }
 
   if (topicInput && !topicInput.dataset.userEdited) {
     topicInput.placeholder = isFilm
@@ -50,8 +62,15 @@ if (topicInput) {
   });
 }
 
-btnCs.addEventListener("click", () => setMode("cs", true));
-btnFilm.addEventListener("click", () => setMode("film", true));
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextMode = currentMode === "film" ? "cs" : "film";
+    setMode(nextMode, true);
+  });
+}
+
+if (btnCs) btnCs.addEventListener("click", () => setMode("cs", true));
+if (btnFilm) btnFilm.addEventListener("click", () => setMode("film", true));
 
 window.addEventListener("storage", (e) => {
   if (e.key === STORAGE_KEY && (e.newValue === "cs" || e.newValue === "film")) {

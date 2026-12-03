@@ -120,10 +120,23 @@ const profileLines = document.getElementById("profile-lines");
 const notesList = document.getElementById("notes-list");
 const btnFilm = document.getElementById("btn-film");
 const btnCs = document.getElementById("btn-cs");
+const themeToggle = document.getElementById("theme-toggle");
+
+let currentMode = null;
 
 const readSavedMode = () => {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved === "film" || saved === "cs" ? saved : "cs";
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "film" || saved === "cs" ? saved : "cs";
+  } catch (_) {
+    return "cs";
+  }
+};
+
+const writeSavedMode = (modeKey) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, modeKey);
+  } catch (_) {}
 };
 
 const escapeHtml = (str) =>
@@ -192,27 +205,41 @@ function render(modeKey) {
   const mode = modes[modeKey];
   const projects = mode.projects;
 
-  document.getElementById("header-tag").textContent = mode.headerTag;
-  document.getElementById("header-sub").textContent = mode.headerSub;
-  document.getElementById("header-cta").textContent = mode.headerCta;
-  document.getElementById("profile-tag").textContent = mode.profileTag;
-  document.getElementById("notes-tag").textContent = mode.notesTag;
-  document.getElementById("projects-count").textContent = projects.length + " records";
-  document.getElementById("sidebar-num").textContent = projects.length;
+  const headerTag = document.getElementById("header-tag");
+  const headerSub = document.getElementById("header-sub");
+  const headerCta = document.getElementById("header-cta");
+  const profileTag = document.getElementById("profile-tag");
+  const notesTag = document.getElementById("notes-tag");
+  const projectsCount = document.getElementById("projects-count");
+  const sidebarNum = document.getElementById("sidebar-num");
 
-  profileLines.innerHTML = mode.profile.map(row => `
-    <div class="profile-row">
-      <span class="profile-key">${row.key}</span>
-      <span class="profile-val">${row.val}</span>
-    </div>
-  `).join("");
+  if (headerTag) headerTag.textContent = mode.headerTag;
+  if (headerSub) headerSub.textContent = mode.headerSub;
+  if (headerCta) headerCta.textContent = mode.headerCta;
+  if (profileTag) profileTag.textContent = mode.profileTag;
+  if (notesTag) notesTag.textContent = mode.notesTag;
+  if (projectsCount) projectsCount.textContent = projects.length + " records";
+  if (sidebarNum) sidebarNum.textContent = projects.length;
 
-  notesList.innerHTML = mode.notes.map(note => `
-    <li class="note-item">
-      <span class="note-title">${note.title}</span>
-      <span class="note-date">${note.date}</span>
-    </li>
-  `).join("");
+  if (profileLines) {
+    profileLines.innerHTML = mode.profile.map(row => `
+      <div class="profile-row">
+        <span class="profile-key">${row.key}</span>
+        <span class="profile-val">${row.val}</span>
+      </div>
+    `).join("");
+  }
+
+  if (notesList) {
+    notesList.innerHTML = mode.notes.map(note => `
+      <li class="note-item">
+        <span class="note-title">${note.title}</span>
+        <span class="note-date">${note.date}</span>
+      </li>
+    `).join("");
+  }
+
+  if (!indexList || !entries) return;
 
   indexList.innerHTML = "";
   entries.innerHTML = "";
@@ -280,19 +307,36 @@ function render(modeKey) {
 
 function setMode(modeKey, shouldRender = true) {
   const normalized = modeKey === "film" ? "film" : "cs";
-  const light = normalized === "film";
+  const isFilm = normalized === "film";
   const vidDev = document.getElementById("hero-video-dev");
   const vidFilm = document.getElementById("hero-video-film");
+
   if (vidDev && vidFilm) {
-    vidDev.classList.toggle("active", !light);
-    vidFilm.classList.toggle("active", light);
+    vidDev.classList.toggle("active", !isFilm);
+    vidFilm.classList.toggle("active", isFilm);
   }
-  document.body.classList.toggle("light", light);
-  btnFilm.classList.toggle("active", light);
-  btnCs.classList.toggle("active", !light);
-  localStorage.setItem(STORAGE_KEY, normalized);
-  if (shouldRender) {
+
+  document.body.classList.toggle("light", isFilm);
+
+  if (btnFilm && btnCs) {
+    btnFilm.classList.toggle("active", isFilm);
+    btnCs.classList.toggle("active", !isFilm);
+    btnFilm.setAttribute("aria-selected", String(isFilm));
+    btnCs.setAttribute("aria-selected", String(!isFilm));
+  }
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isFilm));
+    themeToggle.title = isFilm ? "Switch to Dev mode" : "Switch to Film mode";
+  }
+
+  writeSavedMode(normalized);
+
+  if (shouldRender && currentMode !== normalized) {
+    currentMode = normalized;
     render(normalized);
+  } else {
+    currentMode = normalized;
   }
 }
 
@@ -310,8 +354,15 @@ if (blogBox) {
   });
 }
 
-btnFilm.addEventListener("click", () => setMode("film"));
-btnCs.addEventListener("click", () => setMode("cs"));
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextMode = currentMode === "film" ? "cs" : "film";
+    setMode(nextMode, true);
+  });
+}
+
+if (btnFilm) btnFilm.addEventListener("click", () => setMode("film", true));
+if (btnCs) btnCs.addEventListener("click", () => setMode("cs", true));
 
 window.addEventListener("storage", (e) => {
   if (e.key === STORAGE_KEY && (e.newValue === "cs" || e.newValue === "film")) {
@@ -320,7 +371,10 @@ window.addEventListener("storage", (e) => {
 });
 
 window.addEventListener("pageshow", () => {
-  setMode(readSavedMode(), true);
+  const saved = readSavedMode();
+  if (saved !== currentMode) {
+    setMode(saved, true);
+  }
 });
 
 setMode(readSavedMode(), true);
