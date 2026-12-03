@@ -19,7 +19,7 @@ const modes = {
     ],
     projects: [
       {
-        name: "Casino.",
+        name: "Casino",
         tagline: "Immersive sim and tycoon game.",
         status: "wip",
         body: "You run a dingy casino in a strange world, Inspired by Arkady and Boris Strugatsky's \"The Doomed City\". This is a 3D game being created in godot game engine. 3D modeling, design, programming and story being undertaken by myself.",
@@ -28,8 +28,8 @@ const modes = {
         hasImage: true
       },
       {
-        name: "MangoWC dotfiles.",
-        tagline: "Wayland desktop configuration",
+        name: "MangoWC dotfiles",
+        tagline: "Wayland desktop configuration.",
         status: "open",
         body: "Personal Linux desktop using MangoWC on Wayland: Pywall config to change theme with wallpaper. fuzzel tools included inside Scripts/.",
         stack: ["mangoWC", "lua", "shell", "nixOs", "wayland", "waybar", "dunst", "fuzzel", "foot", "nvim", "pywall"],
@@ -37,8 +37,8 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Turn Based Pirates.",
-        tagline: "Turn based pirate game that can be played in browser",
+        name: "Turn Based Pirates",
+        tagline: "Turn based pirate game that can be played in browser.",
         status: "open",
         body: "Inspired by Xcom and similar tactics games, this was my first real project using godot and can be played in your browser.",
         stack: ["godot", "gdscript", "aseprite", "gimp"],
@@ -46,8 +46,8 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Fish Adventure.",
-        tagline: "Text based adventure game and engine",
+        name: "Fish Adventure",
+        tagline: "Text based adventure game and engine.",
         status: "open",
         body: "A terminal-based RPG built with Fish shell, featuring ASCII art, skills, quest, dialogue, notes and inventory systems. Was mostly a learning experience for the fish shell and exploring what you could do with it.",
         stack: ["fish", "linux", "gum", "pv"],
@@ -55,8 +55,8 @@ const modes = {
         hasImage: true
       },
       {
-        name: "Little Writer TUI.",
-        tagline: "Incentivise your writing with this terminal buddy",
+        name: "Little Writer TUI",
+        tagline: "Incentivise your writing with this terminal buddy.",
         status: "wip",
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust that's available on all platforms. additions include a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
