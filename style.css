@@ -39,6 +39,12 @@ body.light {
   --font-body: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 }
 
+body.light .hero-bio {
+  color: #1f1c18;
+  font-weight: 500;
+  text-shadow: 0 0 12px rgba(243, 236, 221, 0.75);
+}
+
 *,
 *::before,
 *::after {
