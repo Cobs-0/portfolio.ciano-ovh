@@ -57,7 +57,7 @@ const modes = {
       {
         name: "Little Writer TUI",
         tagline: "Incentivise your writing with this terminal buddy.",
-        status: "wip",
+        status: "closed",
         body: "Inspired by [Little Writer](https://store.steampowered.com/app/5236990/Little_Writer_Desktop_Companion_Demo/) my goal was to create a lighter TUI version using rust that's available on all platforms. additions include a dynamic weather system and a multiplier which increases the quicker you type",
         stack: ["rust", "json", "ratatui", "crossterm"],
         meta: "Source closed. Blog will post updates.",
