@@ -73,7 +73,7 @@ const modes = {
     notesTag: "Dates",
     profile: [
       { key: "Roles", val: "Writer, Director, Post-Production" },
-      { key: "Formats", val: "Short films, Editing, VFX, Modeling, Animation" },
+      { key: "Formats", val: "Short films, Edits, VFX, Animations, 3D Models" },
       { key: "Tools", val: "Premiere Pro, After Effects, DaVinci, Blender" }
     ],
     notes: [
