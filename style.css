@@ -824,13 +824,13 @@ footer {
 
 /* ---------- responsive / mobile ---------- */
 @media (max-width: 900px) {
+  .sidebar-index {
+    display: none;
+  }
+
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .sidebar-index {
-    position: static;
   }
 }
 
@@ -851,14 +851,15 @@ footer {
   .nav-link {
     padding: 6px 8px;
     font-size: 11.5px;
+    white-space: nowrap;
   }
 
   .splash {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
     min-height: auto;
     padding: 24px 0 12px;
-    margin-bottom: 64px;
+    margin-bottom: 56px;
   }
 
   .hero-name {
@@ -867,16 +868,16 @@ footer {
 
   .hero-bio {
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.65;
   }
 
   .mode-switch {
     flex-direction: row;
     justify-content: flex-start;
-    gap: 24px;
+    gap: 20px;
     padding-left: 0;
-    padding-top: 20px;
+    padding-top: 16px;
     border-left: none;
     border-top: 1px solid var(--line);
   }
@@ -894,126 +895,6 @@ footer {
 
   .bridge-card {
     padding: 18px;
-  }
-
-  .profile-row {
-    grid-template-columns: 84px 1fr;
-    gap: 10px;
-  }
-
-  .note-item {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .project-content {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px;
-  }
-
-  .stack {
-    flex-direction: column;
-    gap: 8px;
-  }
-}
-
-/* ---------- mobile layout & overflow guard ---------- */
-html,
-body {
-  overflow-x: clip;
-  max-width: 100%;
-}
-
-.splash,
-.splash-content,
-.bridge-grid,
-.bridge-card,
-.portfolio-grid,
-.project,
-.project-content,
-.project-details {
-  min-width: 0;
-  max-width: 100%;
-}
-
-@media (max-width: 900px) {
-  .sidebar-index {
-    display: none;
-  }
-
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    padding: 80px 16px 88px;
-    font-size: 13px;
-  }
-
-  .topbar {
-    padding: 10px 14px;
-  }
-
-  .topbar-inner {
-    gap: 8px;
-  }
-
-  .nav-links {
-    flex-wrap: nowrap;
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 5px 8px;
-    font-size: 11px;
-    white-space: nowrap;
-  }
-
-  .splash {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    min-height: auto;
-    padding: 20px 0 12px;
-    margin-bottom: 56px;
-  }
-
-  .hero-name {
-    font-size: clamp(1.9rem, 8vw, 2.6rem);
-  }
-
-  .hero-bio {
-    margin-top: 14px;
-    font-size: 13.5px;
-    line-height: 1.65;
-  }
-
-  .mode-switch {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 20px;
-    padding-left: 0;
-    padding-top: 16px;
-    border-left: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .mode-switch button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .bridge-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 48px;
-  }
-
-  .bridge-card {
-    padding: 16px;
   }
 
   .profile-row {
