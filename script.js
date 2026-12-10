@@ -42,7 +42,7 @@ const modes = {
         status: "open",
         body: "Inspired by Xcom and similar tactics games, this was my first real project using godot and can be played in your browser.",
         stack: ["godot", "gdscript", "aseprite", "gimp"],
-        meta: '<span class="meta-links"><a href="https://github.com/Cobs-0/Turn-Based-Pirates" target="_blank" rel="noopener">source ></a> <a href="https://game.ciano.ovh" target="_blank" rel="noopener">play in browser ></a></span>',
+        meta: '<span class="meta-links"><a href="https://github.com/Cobs-0/TurnBasedPirates" target="_blank" rel="noopener">source ></a> <a href="https://game.ciano.ovh" target="_blank" rel="noopener">play in browser ></a></span>',
         hasImage: true
       },
       {
