@@ -63,6 +63,15 @@ const blogData = {
         ]
       },
       {
+        title: "Relearning Avid",
+        date: "06/12/2026",
+        tag: "Notes",
+        excerpt: "Joining a post-production broadcast studio that uses Avid.",
+        body: [
+          "Prior to starting my work experience in January I am relearning Avid, an editing program I haven't used since 2021..."
+        ]
+      },
+      {
         title: "Editing The One & Only Billy Shears",
         date: "10/12/2026",
         tag: "Editing · Sound · VFX",
@@ -83,15 +92,6 @@ const blogData = {
           `<strong>Conclusion</strong><br>As of the 10th of December I am happy with how the edit turned out. The film follows my initial goal of preserving the comedy with pacey editing without sacrificing legibility. If I had more time I would have loved to try clean up the VFX a bit more or create them from scratch using After Effects or Blender as well as cut together a royalty free version. The final product though is something me and the crew are proud of and glad to be a part of.`
         ]
       },
-      {
-        title: "Relearning Avid",
-        date: "06/12/2026",
-        tag: "Notes",
-        excerpt: "Joining a post-production broadcast studio that uses Avid.",
-        body: [
-          "Prior to starting my work experience in January I am relearning Avid, an editing program I haven't used since 2021..."
-        ]
-      }
     ]
   }
 };

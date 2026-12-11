@@ -78,8 +78,8 @@ const modes = {
     ],
     notes: [
       { title: "Ithe, Ithe, Ithe - A Retrospective", date: "01/12/2026" },
-      { title: "Editing The One & Only Billy Shears", date: "10/12/2026" },
-      { title: "Relearning Avid", date: "06/12/2026" }
+      { title: "Relearning Avid", date: "06/12/2026" },
+      { title: "Editing The One & Only Billy Shears", date: "10/12/2026" }
     ],
     projects: [
       {
