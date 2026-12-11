@@ -3,7 +3,7 @@ const STORAGE_KEY = "portfolio-mode";
 const modes = {
   cs: {
     headerTag: "Systems & Software",
-    headerSub: "I write CLIs, TUIs, server setups, and games, focusing on fast, lightweight software without unnecessary bloat. Trying out new architectures and building things from scratch keeps the work new & fresh.",
+    headerSub: "I experiment with CLIs, TUIs, server setups, and games, focusing on fast, lightweight software without unnecessary bloat. Trying out new architectures and building things from scratch keeps the work new & fresh.",
     headerCta: "Check out the builds below or reach out to collaborate.",
     profileTag: "CS / DEV",
     notesTag: "Dates",
