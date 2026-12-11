@@ -65,7 +65,7 @@ const blogData = {
       {
         title: "Editing The One & Only Billy Shears",
         date: "10/12/2026",
-        tag: "Editing · Sound · vfx",
+        tag: "Editing · Sound · VFX",
         excerpt: "The Good, the Bad & Editing a 17 Minute college short film.",
         body: [
           `<strong>Introduction</strong><br>Christopher Hill’s “The One and Only Billy Shears”. A short film inspired by the “Paul is dead” theory, follows Billy Shears as he joins the Beatles after the supposed death Paul McCartney in 1966. The film takes a twist halfway through as Billy investigates Paul’s death, only to discover Paul is alive.`,
