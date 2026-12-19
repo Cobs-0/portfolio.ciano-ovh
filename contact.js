@@ -1,5 +1,5 @@
 const STORAGE_KEY = "portfolio-mode";
-const FORM_ENDPOINT = "/api/contact";
+const FORM_ENDPOINT = "https://api.ciano.ovh/api/contact";
 
 const btnCs = document.getElementById("btn-cs");
 const btnFilm = document.getElementById("btn-film");
@@ -118,12 +118,13 @@ form.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   setStatus("Sending...");
 
+  const mode = readSavedMode();
   const payload = {
     name,
     email,
     topic,
     message,
-    mode: readSavedMode()
+    mode
   };
 
   try {
@@ -142,7 +143,7 @@ form.addEventListener("submit", async (e) => {
     setMode(readSavedMode(), false);
     setStatus("Message sent. Thanks for reaching out.");
   } catch (_) {
-    setStatus("Couldn't reach /api/contact yet — you can also email cianob7@gmail.com directly.", true);
+    setStatus("Couldn't send your message right now — you can also email cianob7@gmail.com directly.", true);
   } finally {
     submitBtn.disabled = false;
   }
